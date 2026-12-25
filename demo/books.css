@@ -1,0 +1,62 @@
+.switcher {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid #dcd9fb;
+  border-radius: 12px;
+  padding: 10px 14px;
+  background: #f0eeff;
+  color: #43369f;
+  font-size: 14px;
+  font-weight: 600;
+}
+.wrap > .switcher {
+  margin-bottom: 20px;
+}
+.switcher svg:last-child {
+  margin-left: auto;
+}
+.team {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding-top: 13px;
+  margin-top: 14px;
+}
+.mobile .switcher {
+  width: 100%;
+}
+@media (max-width: 930px) {
+  .switcher {
+    width: 100%;
+  }
+}
+@media print {
+  body:has(#printCopy) dialog {
+    display: none !important;
+  }
+}
+.matchRow {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  font-weight: 400;
+}
+.matchRow:has(:checked) {
+  background: var(--wash);
+  border-radius: 10px;
+  padding: 12px;
+}
+.matchRow input {
+  accent-color: var(--accent);
+}
+.bulkFoot {
+  position: sticky;
+  bottom: 0;
+  background: white;
+  padding: 6px 0;
+}
+.bulkFoot button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}

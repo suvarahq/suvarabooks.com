@@ -7,57 +7,86 @@
 <title>suvarabooks · Bookkeeping for CA firms and clients</title>
 <meta name="description" content="Collect receipts, resolve questions and close monthly books with your clients. Try a sample review or explore both sides of suvarabooks.">
 <link rel="icon" href="demo/brand-icon.svg">
-<link rel="stylesheet" href="landing.css?v=a6517e4203">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="landing.css?v=hallmark1">
 </head>
 <body id="top">
-<header><nav>
-<a href="#top"><img src="demo/wordmark.svg" alt="suvarabooks"></a>
-<a href="#practice">For CA firms</a><a href="#clients">For clients</a>
-<a href="#preview">How it works</a><a href="#automation">Automation</a>
-<button class="primary" data-signup="waitlist">Join waitlist</button>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><nav class="container" aria-label="Main">
+<a class="logo" href="#top"><img src="demo/wordmark.svg" width="780" height="144" alt="suvarabooks"></a>
+<div class="sections"><a href="#practice">For CA firms</a><a href="#clients">For clients</a><a href="#preview">How it works</a><a href="#automation">Automation</a></div>
+<button class="quiet" type="button" data-signup="waitlist">Join waitlist</button>
 </nav></header>
-<main>
-<section class="hero">
-<h1>Less chasing. <span>Cleaner books.<svg viewBox="0 0 420 22" aria-hidden="true"><path d="M6 18Q190 -4 413 13" fill="none" stroke="#ffb626" stroke-width="7" stroke-linecap="round"/></svg></span></h1>
-<p>CA firms and clients can match receipts to payments, answer questions and close the month in one place.</p>
-<div class="actions"><button class="primary" data-signup="waitlist">Join the waitlist →</button><button data-video="ca"><i>▶</i> Watch demo <small>0:52</small></button></div>
-</section>
-<section id="preview" aria-label="Interactive practice preview">
-<div class="window">
-<div class="bar"><img src="demo/wordmark.svg" alt="suvarabooks"><span>Mehta &amp; Co.</span><small>Sample practice</small><b>AM</b></div>
-<div class="workspace">
-<aside><strong>January close</strong><div class="ring"><div><b id="count"></b>books closed</div></div>
-<div class="legend"><span>Closed</span><b id="closed"></b></div><div class="legend"><span>In review</span><b id="review"></b></div><div class="legend"><span>With client</span><b>1</b></div></aside>
-<div class="panel">
-<div class="title"><h2>Client books</h2><button id="reset">Reset sample</button></div>
+<main id="main">
+
+<section class="hero"><div class="container">
+<div class="pitch">
+<h1>Less chasing.<br>Cleaner books.</h1>
+<p class="lead">CA firms and clients can match receipts to payments, answer questions and close the month in one place.</p>
+<div class="actions"><button class="primary" type="button" data-signup="waitlist">Join the waitlist</button><button class="quiet" type="button" data-video="ca"><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Watch demo <small>0:52</small></button></div>
+</div>
+<div id="preview" class="sheet" role="region" aria-label="Interactive practice preview">
+<div class="close-status">
+<p><strong>January close</strong><span>Mehta &amp; Co. Sample practice</span></p>
+<p class="tally"><b id="count"></b> books closed</p>
+<div class="ring" aria-hidden="true"></div>
+<ul><li>Closed <b id="closed"></b></li><li>In review <b id="review"></b></li><li>With client <b>1</b></li></ul>
+</div>
+<div class="title"><h2>Client books</h2><button id="reset" type="button">Reset sample</button></div>
 <p id="hint" aria-live="polite"></p>
 <div id="rows"></div>
-</div></div></div>
-<a class="full" href="#demos">Try the full demos ↓</a></section>
+<a class="full" href="#demos">Try the full demos</a>
+</div>
+</div></section>
+
 <section id="demos">
+<div class="container head">
 <h2>Explore both sides of the books</h2>
-<p>Try the full workflows with sample data. No sign-up required.</p>
-<div class="grid">
-<article id="practice"><h3>For CA firms</h3><p>Manage a 50-client practice. Assign work, follow up on missing documents and approve the monthly close.</p>
-<button class="film" data-video="ca"><img src="media/ca.jpg?v=deab0d4190" alt=""><span>▶ &nbsp; Watch practice demo · 0:52</span></button>
-<div class="links"><button class="primary" data-signup="pilot">Apply for CA pilot</button><a href="demo/web.html#practice">Web demo ↗</a><a href="demo/mobile.html#practice">Mobile demo ↗</a></div></article>
-<article id="clients"><h3>For clients</h3><p>Import statements, separate business and personal expenses and answer requests from your CA. Or manage your books independently.</p>
-<button class="film" data-video="client"><img src="media/client.jpg?v=082967efcd" alt=""><span>▶ &nbsp; Watch client demo · 1:04</span></button>
-<div class="links"><button class="primary" data-signup="waitlist">Join the waitlist</button><a href="demo/web.html#personal">Web demo ↗</a><a href="demo/mobile.html#personal">Mobile demo ↗</a></div></article>
-</div></section>
-<section id="automation">
+<p class="lead">Try the full workflows with sample data. <span class="nowrap">No sign-up required.</span></p>
+</div>
+
+<article id="practice" class="book"><div class="container">
+<div class="about">
+<h3>For CA firms</h3>
+<p>Manage a 50-client practice. Assign work, follow up on missing documents and approve the monthly close.</p>
+<div class="links"><button class="primary" type="button" data-signup="pilot">Apply for CA pilot</button><a href="demo/web.html#practice">Web demo</a><a href="demo/mobile.html#practice">Mobile demo</a></div>
+<button class="film" type="button" data-video="ca"><img src="media/ca.jpg?v=deab0d4190" width="1000" height="562" alt="" loading="lazy"><span><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Watch practice demo <small>0:52</small></span></button>
+</div>
+<picture><source media="(max-width: 40rem)" srcset="media/screen-practice-phone.webp" width="780" height="1400"><img class="screen" src="media/screen-practice.webp" width="2080" height="1466" loading="lazy" alt="Practice overview in the sample firm: overdue, waiting, review and closed counts above a list of clients, each with an owner, a due date and a status."></picture>
+</div></article>
+
+<article id="clients" class="book"><div class="container">
+<div class="phones" tabindex="0" role="group" aria-label="Client screens">
+<img class="screen" src="media/screen-client-home.webp" width="780" height="1520" loading="lazy" alt="A client’s sample book after importing a bank statement, with income, business and personal totals.">
+<img class="screen" src="media/screen-client-money.webp" width="780" height="1520" loading="lazy" alt="The client’s sample transactions, each marked income, business, personal, transfer or review.">
+</div>
+<div class="about">
+<h3>For clients</h3>
+<p>Import statements, separate business and personal expenses and answer requests from your CA. Or manage your books independently.</p>
+<div class="links"><button class="primary" type="button" data-signup="waitlist">Join the waitlist</button><a href="demo/web.html#personal">Web demo</a><a href="demo/mobile.html#personal">Mobile demo</a></div>
+<button class="film" type="button" data-video="client"><img src="media/client.jpg?v=082967efcd" width="1000" height="562" alt="" loading="lazy"><span><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Watch client demo <small>1:04</small></span></button>
+</div>
+</div></article>
+</section>
+
+<section id="automation"><div class="container">
+<div class="intro">
 <h2>Two quick looks at automation</h2>
-<p>Two simulated workflows show how a payment finds its paperwork.</p>
-<div class="shorts">
-<button data-video="receipt"><img src="media/receipt.jpg?v=462de6ba3e" alt=""><span><strong>From card alert to receipt</strong>Scan a dinner bill, check the tax and match the payment when the statement arrives.<b>▶ &nbsp; Watch · 0:24</b></span></button>
-<button data-video="invoices"><img src="media/invoices.jpg?v=c121bc3487" alt=""><span><strong>Find missing invoices</strong>Follow an email bill and an Amazon invoice as they’re matched to bank and credit card payments.<b>▶ &nbsp; Watch · 0:23</b></span></button>
+<p class="lead">Two simulated workflows show how a payment finds its paperwork.</p>
+</div>
+<button class="short" type="button" data-video="receipt"><img src="media/receipt.jpg?v=462de6ba3e" width="600" height="750" alt="" loading="lazy"><strong>From card alert to receipt</strong><span>Scan a dinner bill, check the tax and match the payment when the statement arrives.</span><b><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Watch <small>0:24</small></b></button>
+<button class="short" type="button" data-video="invoices"><img src="media/invoices.jpg?v=c121bc3487" width="600" height="750" alt="" loading="lazy"><strong>Find missing invoices</strong><span>Follow an email bill and an Amazon invoice as they’re matched to bank and credit card payments.</span><b><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Watch <small>0:23</small></b></button>
 </div></section>
-<section class="invite"><h2>Get early access to suvarabooks</h2>
-<p>Join the waitlist for launch updates or apply to pilot suvarabooks with your CA team.</p>
-<button class="primary" data-signup="waitlist">Join the waitlist</button>
-<button data-signup="pilot">Apply for CA pilot ↗</button></section>
+
+<section class="invite"><div class="container">
+<h2>Get early access to suvarabooks</h2>
+<div class="way"><p class="lead">Join the waitlist for launch updates.</p><button class="primary" type="button" data-signup="waitlist">Join the waitlist</button></div>
+<div class="way"><p class="lead">Apply to pilot suvarabooks with your CA team.</p><button class="quiet" type="button" data-signup="pilot">Apply for CA pilot</button></div>
+</div></section>
 </main>
-<footer><img src="demo/wordmark.svg" alt="suvarabooks"><a href="mailto:hello@suvarabooks.com">Contact us</a></footer>
-<dialog aria-labelledby="heading"><form method="dialog"><strong id="heading"></strong><button aria-label="Close">×</button></form><div id="detail"></div></dialog>
-<script src="landing.js?v=pages1-45d071fdab"></script>
+<footer class="site"><div class="container"><img src="demo/wordmark.svg" width="780" height="144" alt="suvarabooks"><a href="mailto:hello@suvarabooks.com">Contact us</a></div></footer>
+<dialog aria-labelledby="heading"><form method="dialog"><strong id="heading"></strong><button aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form><div id="detail"></div></dialog>
+<script src="landing.js?v=hallmark1"></script>
 </body></html>

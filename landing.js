@@ -16,9 +16,8 @@ function render(message){
   el('hint').textContent = message || 'Open Nisha’s receipt and check it against the card payment.';
   el('rows').innerHTML = books.map(([name,merchant],i)=>{
     const status = statuses[i];
-    const initials = name.split(' ').map(s=>s[0]).join('');
     const description = status==='Closed'?'January complete':status==='With client'?'Receipt requested':'Receipt ready';
-    return `<button class="row" data-index="${i}"><b>${initials}</b><span>${name}<small>${description}</small></span><em class="${status.split(' ')[0]}">${status}</em>›</button>`;
+    return `<button class="row" type="button" data-index="${i}"><span>${name}<small>${description}</small></span><em class="${status.split(' ')[0]}">${status}</em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`;
   }).join('');
 }
 render();
@@ -36,7 +35,7 @@ el('rows').onclick=e=>{
   show(name+' · January',`<p>Sample card payment</p><h3>${merchant} · ₹${amount}</h3><p>${date} January · ${category}</p>`+
     (waiting?'<p>The client has been asked to attach the receipt. The payment stays open until they reply.</p>':
     `<div class="receipt"><strong>${merchant}</strong><p>Receipt · ${date} January</p>Total paid &nbsp; ₹${amount}</div>`+
-    (closed?'<p>✓ Receipt matched and January closed.</p>':'<p>This is the last open payment. Check the merchant, date and amount before approving.</p><button class="primary" id="approve">Match receipt &amp; close January</button>')));
+    (closed?'<p>Receipt matched and January closed.</p>':'<p>This is the last open payment. Check the merchant, date and amount before approving.</p><button class="primary" id="approve">Match receipt &amp; close January</button>')));
   if(el('approve')) el('approve').onclick=()=>{
     statuses[i]='Closed';
     modal.close();
@@ -68,7 +67,7 @@ function signup(kind){
     ${field('Email address','email','email')}
     ${pilot?dropdown('Approximate client count','clients',['1–10','11–50','51–200','201+']):dropdown('I’m joining as','role',['Founder or director','Professional','Individual','Business owner','CA or practice staff','Other'])}
     <small>Send the draft in your email app to complete your request. You can also write directly to hello@suvarabooks.com.</small>
-    <button class="primary">Open email draft →</button></form>`);
+    <button class="primary">Open email draft</button></form>`);
   const form=el('signup');
   form.onsubmit=e=>{
     e.preventDefault();
